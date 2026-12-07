@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-data-quality-monitor"
+version = "1.0.0"
+description = "A production data-quality observability platform: profiling, rule checks, anomaly detection on metric history, scoring, incidents, and alerting — stdlib-only Python."
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Suresh Itha"}]
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+dataquality = "dataquality.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
